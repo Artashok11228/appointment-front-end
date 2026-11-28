@@ -37,7 +37,15 @@ export function setUnauthorizedHandler(
 }
 
 function resolveBaseUrl(): string {
-  const raw = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api';
+  // Wasmer anybuild strips .env* and may not inject secrets into `vite build`.
+  const raw =
+    import.meta.env.VITE_API_BASE_URL ||
+    (import.meta.env.PROD
+      ? 'https://appointment-iliashoky2022.wasmer.app/api'
+      : '');
+  if (!raw) {
+    throw new Error('VITE_API_BASE_URL is not set');
+  }
   return raw.replace(/\/$/, '');
 }
 

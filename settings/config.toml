@@ -1,0 +1,4 @@
+[general]
+# dist is mounted at /public via wasmer.toml; fallback keeps React Router working on refresh
+root = "/public"
+page-fallback = "/public/index.html"

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Appointment booking SPA"
 
 [dependencies]
-"wasmer/static-web-server" = "^1"
+"wasmer/static-web-server" = "2.44.0"
 
 [fs]
 "/public" = "dist"

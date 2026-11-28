@@ -22,4 +22,7 @@ annotations:
     node_server: node
     npm_version: "11"
     static_dir: dist
+    # Older Wasmer SWS ignores page-fallback; bump + Netlify-style _redirects for SPA routes
+    sws_version: "2.44.0"
+    convert_redirects: true
   wasmer.io/version: 7.5.0
